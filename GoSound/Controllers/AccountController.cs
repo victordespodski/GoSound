@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 namespace GoSound.Controllers;
+/// <summary>Handles Identity registration, sign-in and protected sign-out.</summary>
 public class AccountController(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn) : Controller {
+ // Registration exposes Listener/Creator only; Admin is never selected from user input.
  [HttpGet] public IActionResult Register() => View(new RegisterForm());
  [HttpPost] public async Task<IActionResult> Register(RegisterForm form) {
   if (!ModelState.IsValid) return View(form);
@@ -21,6 +23,7 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
   foreach(var error in result.Errors) ModelState.AddModelError("",error.Description);
   return View(form);
  }
+ // Only local return URLs are used after successful password verification.
  [HttpGet] public IActionResult Login(string? returnUrl) => View(new LoginForm {ReturnUrl=returnUrl});
  [HttpPost] public async Task<IActionResult> Login(LoginForm form) {
   if (!ModelState.IsValid) return View(form);
