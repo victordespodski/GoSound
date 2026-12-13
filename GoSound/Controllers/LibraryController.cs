@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace GoSound.Controllers;
+/// <summary>Maintains follows belonging to the signed-in user.</summary>
 [Authorize]
 public class LibraryController(GoSoundDbContext db) : Controller {
  string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
