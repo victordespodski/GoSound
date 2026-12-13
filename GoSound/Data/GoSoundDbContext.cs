@@ -2,6 +2,8 @@ using GoSound.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 namespace GoSound.Data;
+/// <summary>Maps Identity users and the podcast domain to a relational database.</summary>
+/// <remarks>Restricted deletes require explicit cleanup of dependent domain records.</remarks>
 public class GoSoundDbContext(DbContextOptions<GoSoundDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
  public DbSet<Category> Categories => Set<Category>();
@@ -20,6 +22,7 @@ public class GoSoundDbContext(DbContextOptions<GoSoundDbContext> options) : Iden
   b.Entity<Podcast>().HasOne(p => p.Owner).WithMany().HasForeignKey(p => p.OwnerId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Podcast>().HasOne(p => p.Category).WithMany(c => c.Podcasts).HasForeignKey(p => p.CategoryId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Episode>().HasOne(e => e.Podcast).WithMany(p => p.Episodes).HasForeignKey(e => e.PodcastId).OnDelete(DeleteBehavior.Restrict);
+  // Composite keys prevent duplicate follows and multiple progress records per user/item.
   b.Entity<Follow>().HasKey(f => new { f.UserId, f.PodcastId });
   b.Entity<Follow>().HasOne(f => f.User).WithMany().HasForeignKey(f => f.UserId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Follow>().HasOne(f => f.Podcast).WithMany().HasForeignKey(f => f.PodcastId).OnDelete(DeleteBehavior.Restrict);

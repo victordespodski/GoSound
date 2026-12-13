@@ -3,6 +3,8 @@ using GoSound.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 namespace GoSound.Data;
+/// <summary>Initializes an optional Development demo using a locally supplied password.</summary>
+/// <remarks>Program.cs guards invocation; existing demo passwords are not overwritten.</remarks>
 public static class DemoData {
  public static async Task InitializeAsync(IServiceProvider services) {
   using var scope=services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<GoSoundDbContext>();
