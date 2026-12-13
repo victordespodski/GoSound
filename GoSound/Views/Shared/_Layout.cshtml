@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="bg"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>@ViewData["Title"] — GoSound</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
-<body><a class="skip" href="#main">Към съдържанието</a><header><a class="brand" asp-controller="Home" asp-action="Index">Go<span>Sound</span></a>
-<nav aria-label="Основна навигация"><a asp-controller="Podcasts" asp-action="Index">Открий</a><a asp-controller="Categories" asp-action="Index">Категории</a><a asp-controller="Home" asp-action="About">За проекта</a></nav><span class="badge">Етап 1</span></header>
-<main id="main">@RenderBody()</main><footer>GoSound · Платформа за подкасти и аудио предавания · Начална версия</footer></body></html>
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] — GoSound</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body><a class="skip" href="#main">Към съдържанието</a><header><a class="brand" asp-controller="Home" asp-action="Index">Go<span>Sound</span></a><nav aria-label="Основна навигация"><a asp-controller="Podcasts" asp-action="Index">Открий</a><a asp-controller="Categories" asp-action="Index">Категории</a>
+@if(User.Identity?.IsAuthenticated==true){<a asp-controller="Library" asp-action="Index">Моята библиотека</a>@if(User.IsInRole("Creator")||User.IsInRole("Admin")){<a asp-controller="Studio" asp-action="Index">Авторско табло</a>}<form method="post" asp-controller="Account" asp-action="Logout"><button>Изход</button></form>}else{<a asp-controller="Account" asp-action="Login">Вход</a><a asp-controller="Account" asp-action="Register">Регистрация</a>}</nav><span class="badge">Етап 2</span></header>
+<main id="main">@if(TempData["Success"] is string message){<p class="notice" role="status">@message</p>}@RenderBody()</main><footer>GoSound · Платформа за подкасти и аудио предавания</footer></body></html>

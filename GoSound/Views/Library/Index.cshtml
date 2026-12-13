@@ -1,0 +1,5 @@
+@model List<Follow>
+@{ViewData["Title"]="Моята библиотека";}
+<h1>Моята библиотека</h1><p class="lead">Предаванията, които следваш.</p>
+@if(!Model.Any()){<p class="panel">Все още не следваш предавания. <a asp-controller="Podcasts" asp-action="Index">Разгледай каталога.</a></p>}
+<div class="grid">@foreach(var f in Model){<article class="panel"><p class="eyebrow">@f.Podcast.Category.Name</p><h2><a asp-controller="Podcasts" asp-action="Details" asp-route-id="@f.PodcastId">@f.Podcast.Title</a></h2><form method="post" asp-action="Unfollow" asp-route-id="@f.PodcastId"><button>Спри следването</button></form></article>}</div>

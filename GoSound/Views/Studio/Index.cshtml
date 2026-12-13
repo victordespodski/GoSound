@@ -1,0 +1,5 @@
+@model List<Podcast>
+@{ViewData["Title"]="Авторско табло";}
+<p class="eyebrow">ТВОЯТ ГЛАС</p><h1>Авторско табло</h1><a class="button" asp-action="Create">Създай предаване</a>
+@if(!Model.Any()){<p class="panel">Все още нямаш предавания. Създай първото си предаване и добави епизод.</p>}
+<div class="grid">@foreach(var p in Model){<article class="panel"><p class="eyebrow">@(p.IsPublished?"Публикувано":"Чернова")</p><h2>@p.Title</h2><p>@p.Episodes.Count епизода</p><a asp-action="Edit" asp-route-id="@p.Id">Редактирай и управлявай епизоди</a> <a asp-action="Delete" asp-route-id="@p.Id">Изтрий</a></article>}</div>

@@ -12,6 +12,10 @@ public class GoSoundDbContext(DbContextOptions<GoSoundDbContext> options) : Iden
  protected override void OnModelCreating(ModelBuilder b)
  {
   base.OnModelCreating(b);
+  b.Entity<Microsoft.AspNetCore.Identity.IdentityRole>().HasData(
+   new Microsoft.AspNetCore.Identity.IdentityRole { Id="role-listener", Name="Listener", NormalizedName="LISTENER", ConcurrencyStamp="role-listener" },
+   new Microsoft.AspNetCore.Identity.IdentityRole { Id="role-creator", Name="Creator", NormalizedName="CREATOR", ConcurrencyStamp="role-creator" },
+   new Microsoft.AspNetCore.Identity.IdentityRole { Id="role-admin", Name="Admin", NormalizedName="ADMIN", ConcurrencyStamp="role-admin" });
   b.Entity<Category>().HasIndex(c => c.Name).IsUnique();
   b.Entity<Podcast>().HasOne(p => p.Owner).WithMany().HasForeignKey(p => p.OwnerId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Podcast>().HasOne(p => p.Category).WithMany(c => c.Podcasts).HasForeignKey(p => p.CategoryId).OnDelete(DeleteBehavior.Restrict);

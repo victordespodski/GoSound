@@ -12,6 +12,10 @@ try {
     } else { throw 'Invalid choice.' }
     $env:ConnectionStrings__DefaultConnection = $connection
     $env:ASPNETCORE_ENVIRONMENT = 'Development'
+    $env:Demo__Enabled = 'true'
+    Write-Host 'Demo mode adds an original three-second tone and creator@example.test only when the demo account is absent.'
+    $secureDemo = Read-Host 'Demo password (8+ chars, upper/lowercase, digit, symbol; reused account keeps old password)' -AsSecureString
+    $env:Demo__Password = [System.Net.NetworkCredential]::new('', $secureDemo).Password
     dotnet restore GoSound.sln
     if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
     dotnet tool restore
@@ -24,6 +28,6 @@ try {
     Start-Process 'http://localhost:5180'
     dotnet run --project GoSound/GoSound.csproj
 } finally {
-    Remove-Item Env:ConnectionStrings__DefaultConnection -ErrorAction SilentlyContinue
+    Remove-Item Env:ConnectionStrings__DefaultConnection,Env:Demo__Enabled,Env:Demo__Password -ErrorAction SilentlyContinue
     Pop-Location
 }

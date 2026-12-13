@@ -1,0 +1,5 @@
+@model LoginForm
+@{ViewData["Title"]="Вход";}
+<h1>Добре дошъл отново</h1><form method="post" class="panel editor"><div asp-validation-summary="All" class="validation"></div><input asp-for="ReturnUrl" type="hidden"/>
+<label asp-for="Email"></label><input asp-for="Email" autocomplete="username"/>
+<label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password"/><button>Вход</button><a asp-action="Register">Създай профил</a></form>

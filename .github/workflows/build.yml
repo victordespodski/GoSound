@@ -1,4 +1,4 @@
-name: Stage 1 build and SQL Server smoke checks
+name: Stage 2 build, integration tests and SQL Server workflow
 on: [push, pull_request]
 jobs:
   verify:
@@ -11,6 +11,7 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet restore GoSound.sln
       - run: dotnet build GoSound.sln --no-restore --configuration Release
+      - run: dotnet test GoSound.Tests/GoSound.Tests.csproj --configuration Release --no-build
       - run: dotnet tool restore
       - name: Start temporary SQL Server and create schema
         shell: bash
@@ -37,10 +38,11 @@ jobs:
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           python3 scripts/smoke.py
+          python3 scripts/stage2_sql_smoke.py
       - name: Upload verification log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stage1-smoke-results
+          name: stage2-smoke-results
           path: verification-results.txt
           if-no-files-found: ignore

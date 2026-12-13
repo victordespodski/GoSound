@@ -1,0 +1,2 @@
+@model Episode
+<h1>Изтриване на „@Model.Title“</h1><p>Епизодът, аудиото и запазеният прогрес ще бъдат премахнати.</p><form method="post"><button class="danger">Потвърди изтриването</button> <a asp-action="Edit" asp-route-id="@Model.PodcastId">Отказ</a></form>

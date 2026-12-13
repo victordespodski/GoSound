@@ -287,6 +287,29 @@ namespace GoSound.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "role-listener",
+                            ConcurrencyStamp = "role-listener",
+                            Name = "Listener",
+                            NormalizedName = "LISTENER"
+                        },
+                        new
+                        {
+                            Id = "role-creator",
+                            ConcurrencyStamp = "role-creator",
+                            Name = "Creator",
+                            NormalizedName = "CREATOR"
+                        },
+                        new
+                        {
+                            Id = "role-admin",
+                            ConcurrencyStamp = "role-admin",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

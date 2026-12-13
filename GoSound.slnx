@@ -1,1 +1,1 @@
-<Solution><Project Path="GoSound/GoSound.csproj" /></Solution>
+<Solution><Project Path="GoSound/GoSound.csproj" /><Project Path="GoSound.Tests/GoSound.Tests.csproj" /></Solution>

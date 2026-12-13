@@ -1,0 +1,11 @@
+@model PodcastForm
+@{ViewData["Title"]="Предаване";Podcast? podcast=ViewBag.Podcast as Podcast;}
+<h1>@(podcast is null?"Ново предаване":"Редактиране на предаване")</h1>
+<form method="post" class="panel editor"><div asp-validation-summary="All" class="validation"></div>
+<label asp-for="Title"></label><input asp-for="Title"/>
+<label asp-for="Description"></label><textarea asp-for="Description" rows="5"></textarea>
+<label asp-for="CategoryId"></label><select asp-for="CategoryId" asp-items="Model.Categories"><option value="">Избери категория</option></select>
+<label asp-for="Language"></label><select asp-for="Language"><option value="bg">Български</option><option value="en">English</option></select>
+<label class="check"><input asp-for="IsPublished"/> Публикувано в каталога</label><button>Запази</button><a asp-action="Index">Към таблото</a></form>
+@if(podcast is not null){<h2>Епизоди</h2><a class="button" asp-action="AddEpisode" asp-route-podcastId="@podcast.Id">Добави епизод</a>
+@foreach(var e in podcast.Episodes.OrderBy(e=>e.CreatedAtUtc)){<article class="panel"><h3>@e.Title</h3><p>@(e.IsPublished?"Публикуван":"Чернова")</p><a asp-action="EditEpisode" asp-route-id="@e.Id">Редактирай</a> <a asp-action="DeleteEpisode" asp-route-id="@e.Id">Изтрий</a></article>}}
