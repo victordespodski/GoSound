@@ -8,9 +8,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 namespace GoSound.Controllers;
+/// <summary>Manages the authenticated author's own shows and episodes.</summary>
 [Authorize(Roles="Creator,Admin")]
 public class StudioController(GoSoundDbContext db, AudioStore audio) : Controller {
  string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+ // Role access alone is insufficient: every content mutation also checks this owner ID.
  Task<Podcast?> Own(int id) => db.Podcasts.Include(p=>p.Episodes).FirstOrDefaultAsync(p=>p.Id==id && p.OwnerId==UserId);
  async Task Categories(PodcastForm f) => f.Categories=await db.Categories.OrderBy(c=>c.Name).Select(c=>new SelectListItem(c.Name,c.Id.ToString())).ToListAsync();
  async Task ValidateCategory(PodcastForm f) {if(!await db.Categories.AnyAsync(c=>c.Id==f.CategoryId)) ModelState.AddModelError(nameof(f.CategoryId),"Изберете съществуваща категория.");}
@@ -34,6 +36,7 @@ public class StudioController(GoSoundDbContext db, AudioStore audio) : Controlle
   await db.SaveChangesAsync();TempData["Success"]="Промените са запазени.";return RedirectToAction(nameof(Edit),new{id});
  }
  [HttpGet] public async Task<IActionResult> Delete(int id) {var p=await Own(id);return p is null ? NotFound() : View(p);}
+ // Remove dependent rows in one database save, then remove the corresponding files.
  [HttpPost, ActionName("Delete")] public async Task<IActionResult> DeleteConfirmed(int id) {
   var p=await Own(id);if(p is null)return NotFound();var ids=p.Episodes.Select(e=>e.Id).ToList();var keys=p.Episodes.Select(e=>e.AudioKey).ToList();
   db.ListeningProgresses.RemoveRange(await db.ListeningProgresses.Where(x=>ids.Contains(x.EpisodeId)).ToListAsync());
