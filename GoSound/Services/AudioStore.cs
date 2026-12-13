@@ -1,7 +1,10 @@
 namespace GoSound.Services;
+/// <summary>Stores bounded, signature-checked recordings outside the public web root.</summary>
+/// <remarks>Header checks are not complete decoding or antivirus scanning.</remarks>
 public class AudioStore(IWebHostEnvironment environment, IConfiguration config) {
  public const long MaxBytes = 10 * 1024 * 1024;
  public string Root => Path.GetFullPath(config["Audio:Root"] ?? Path.Combine(environment.ContentRootPath,"App_Data","audio"));
+ // Resolve only the server-generated basename, never a caller-provided directory.
  public string? GetPath(string? key) => key is not null && key == Path.GetFileName(key) && System.Text.RegularExpressions.Regex.IsMatch(key,@"^[a-f0-9]{32}\.(wav|mp3|ogg)$") ? Path.Combine(Root,key) : null;
  public async Task<string> SaveAsync(IFormFile file) {
   var ext=Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -21,6 +24,7 @@ public class AudioStore(IWebHostEnvironment environment, IConfiguration config) 
   catch {File.Delete(path);throw;}
   return key;
  }
+ // Database and filesystem updates are separate; callers save database changes first.
  public void Delete(string? key) {var path=GetPath(key);if(path is not null) File.Delete(path);}
  public static string ContentType(string key) => Path.GetExtension(key) switch {".wav"=>"audio/wav",".ogg"=>"audio/ogg",_=>"audio/mpeg"};
 }
