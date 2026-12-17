@@ -1,6 +1,0 @@
-@model Podcast
-@{ViewData["Title"]=Model.Title;}
-<p class="eyebrow">@Model.Category.Name</p><h1>@Model.Title</h1><p class="lead">@Model.Description</p><p>Автор: @Model.Owner.DisplayName</p>
-@if(User.Identity?.IsAuthenticated==true){<form method="post" asp-controller="Library" asp-action="Follow" asp-route-id="@Model.Id"><button>Следвай предаването</button></form>}
-<h2>Епизоди</h2>@if(!Model.Episodes.Any()){<p>Все още няма публикувани епизоди.</p>}
-@foreach(var e in Model.Episodes.OrderByDescending(e=>e.CreatedAtUtc)){<article class="panel"><h3><a asp-controller="Episodes" asp-action="Details" asp-route-id="@e.Id">@e.Title</a></h3><p>@e.Description</p><a class="button" asp-controller="Episodes" asp-action="Details" asp-route-id="@e.Id">Слушай епизода</a></article>}

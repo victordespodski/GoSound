@@ -7,7 +7,7 @@ From the solution directory:
 ```powershell
 dotnet restore GoSound.sln
 dotnet tool restore
-dotnet ef database update --project GoSound/GoSound.csproj
+dotnet ef database update --project GoSound.Data --startup-project GoSound.Web
 ```
 
 Configure `ConnectionStrings:DefaultConnection` first through user-secrets in Development or `ConnectionStrings__DefaultConnection` in the environment. The root README contains a LocalDB example. Never put a real SQL password in source control.
