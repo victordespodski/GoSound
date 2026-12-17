@@ -3,10 +3,10 @@
 ## Local integration checks
 
 ```powershell
-dotnet test GoSound.Tests/GoSound.Tests.csproj -c Release
+dotnet test GoSound.sln -c Release
 ```
 
-The tests instantiate the actual MVC application with `WebApplicationFactory` and replace SQL Server with a separate SQLite database per test application. They exercise registration, cookies, antiforgery-protected forms, author ownership, show and episode CRUD, audio byte ranges, follows and progress. They also reject invalid category IDs, fake audio and publication without a file.
+NUnit runs both test projects. The unit tests use Moq for Identity and temporary directories for audio. The integration tests instantiate the actual MVC application with `WebApplicationFactory` and replace SQL Server with a separate SQLite database per test application. They exercise registration, cookies, antiforgery-protected forms, author ownership, show and episode CRUD, audio byte ranges, follows and progress. They also reject invalid category IDs, fake audio and publication without a file.
 
 The SQLite checks prove the tested application flows in that relational test environment. They do not prove that SQL Server migrations or a user's Windows configuration work.
 

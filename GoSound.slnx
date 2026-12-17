@@ -1,1 +1,7 @@
-<Solution><Project Path="GoSound/GoSound.csproj" /><Project Path="GoSound.Tests/GoSound.Tests.csproj" /></Solution>
+<Solution>
+  <Project Path="GoSound.Core/GoSound.Core.csproj" />
+  <Project Path="GoSound.Data/GoSound.Data.csproj" />
+  <Project Path="GoSound.Web/GoSound.Web.csproj" />
+  <Project Path="GoSound.UnitTests/GoSound.UnitTests.csproj" />
+  <Project Path="GoSound.IntegrationTests/GoSound.IntegrationTests.csproj" />
+</Solution>

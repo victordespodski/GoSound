@@ -1,8 +1,0 @@
-@model Episode
-@{ViewData["Title"]=Model.Title;int position=(int)(ViewBag.Position??0);}
-<p class="eyebrow">@Model.Podcast.Title</p><h1>@Model.Title</h1><p class="lead">@Model.Description</p>
-<div class="panel"><audio id="player" controls preload="metadata" data-position="@position" src="@Url.Action("Audio",new{id=Model.Id})">Вашият браузър не поддържа аудио.</audio>
-<p id="player-error" role="status"></p><label for="speed">Скорост</label><select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
-@if(User.Identity?.IsAuthenticated==true){<form method="post" asp-action="Progress" asp-route-id="@Model.Id" id="progress-form"><input type="hidden" name="seconds" id="seconds" value="@position"/><button>Запази текущата позиция</button></form><p>Запазена позиция: @position сек. Натисни бутона, преди да напуснеш страницата.</p>}else{<p><a asp-controller="Account" asp-action="Login">Влез</a>, за да запазиш позицията си.</p>}</div>
-<a asp-controller="Podcasts" asp-action="Details" asp-route-id="@Model.PodcastId">Всички епизоди</a>
-<script src="~/js/player.js" asp-append-version="true"></script>

@@ -1,0 +1,9 @@
+global using GoSound.Core.DTOs;
+global using GoSound.Core.DTOs.Accounts;
+global using GoSound.Core.DTOs.Catalog;
+global using GoSound.Core.DTOs.Episodes;
+global using GoSound.Core.DTOs.Library;
+global using GoSound.Core.Services.Interfaces;
+global using GoSound.Data;
+global using GoSound.Data.Entities;
+global using Microsoft.EntityFrameworkCore;

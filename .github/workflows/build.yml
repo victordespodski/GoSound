@@ -11,7 +11,7 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet restore GoSound.sln
       - run: dotnet build GoSound.sln --no-restore --configuration Release
-      - run: dotnet test GoSound.Tests/GoSound.Tests.csproj --configuration Release --no-build
+      - run: dotnet test GoSound.sln --configuration Release --no-build
       - run: dotnet tool restore
       - name: Start temporary SQL Server and create schema
         shell: bash
@@ -26,7 +26,7 @@ jobs:
           export ConnectionStrings__DefaultConnection="$connection"
           ready=0
           for attempt in $(seq 1 20); do
-            if dotnet ef database update --project GoSound/GoSound.csproj --configuration Release --no-build; then ready=1; break; fi
+            if dotnet ef database update --project GoSound.Data --startup-project GoSound.Web --configuration Release --no-build; then ready=1; break; fi
             sleep 3
           done
           test "$ready" = 1
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dotnet run --project GoSound/GoSound.csproj --configuration Release --no-build --no-launch-profile --urls http://127.0.0.1:5180 > /tmp/gosound-web.log 2>&1 &
+          dotnet run --project GoSound.Web/GoSound.Web.csproj --configuration Release --no-build --no-launch-profile --urls http://127.0.0.1:5180 > /tmp/gosound-web.log 2>&1 &
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           python3 scripts/smoke.py
